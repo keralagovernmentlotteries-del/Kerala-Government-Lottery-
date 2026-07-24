@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Official Bumper Lottery Booking</title>
+    <style>
+        :root {
+            --primary-red: #8B0000;
+            --accent-gold: #b8860b;
+            --bg-color: #fcf6ed; 
+            --card-bg: #ffffff;
+            --text-main: #2b2b2b;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 15px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 4px solid var(--accent-gold);
+            position: relative;
+            padding-bottom: 30px;
+        }
+        
+        /* Live Booking Ticker */
+        .live-ticker {
+            background: #fff8e1;
+            border: 1px solid #ffb300;
+            color: #b78103;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+            background: #ffffff;
+            padding: 10px 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 2px dashed #990000;
+        }
+        
+        label {
+            font-weight: 700;
+            color: #0b4f30;
+            font-size: 13px;
+            margin: 0 0 4px 0;
+            display: block;
+        }
+
+        /* Red Live Logo Style */
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #ffebee;
+            border: 1px solid #ff1744;
+            color: #d50000;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #ff1744;
+            border-radius: 50%;
+            margin-right: 4px;
+            box-shadow: 0 0 4px #ff1744;
+            animation: pulse-red 1.2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 8px #ff1744; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        input, select {
+            width: 100%;
+            height: 38px;
+            padding: 0 10px;
+            background-color: #f2f2f2;
+            border: 1px solid #c9c9c9;
+            color: #333333;
+            border-radius: 6px;
+            font-size: 13px;
+            box-sizing: border-box;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+        .select-wrapper::after {
+            content: '⌄';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #555;
+            pointer-events: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #0b4f30;
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        /* Ticket header layout with Live Logo on Right */
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .ticket-selection-info {
+            font-size: 13px;
+            color: #1e8449; /* Proper Green Color */
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 8px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            background: #fdfbf7;
+            margin-bottom: 8px;
+        }
+        
+        .ticket-item {
+            position: relative;
+            padding: 4px;
+            text-align: center;
+            font-size: 11px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            overflow: hidden;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+        .available {
+            background-color: #eafaf1;
+            color: #1e8449;
+            border: 2px dashed #1e8449;
+        }
+        
+        /* Updated Selected Ticket Style (Attractive Blue/Cyan Tone instead of Green) */
+        .selected {
+            background-color: #e0f2fe !important;
+            color: #0369a1 !important;
+            border: 2px solid #0284c7 !important;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+        }
+        
+        .sold {
+            background-color: #f2f3f4;
+            border: 2px dashed #e74c3c;
+            cursor: not-allowed;
+            position: relative;
+        }
+        .sold .ticket-num {
+            font-size: 11px;
+            color: #95a5a6;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .sold-stamp {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-12deg);
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+            font-size: 10px;
+            font-weight: 950;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        .summary-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .summary-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .summary-box label {
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+        .summary-box input {
+            height: 36px;
+            font-size: 13px;
+        }
+
+        /* Proper Green Action Button */
+        .btn-action {
+            background-color: #25d366; /* WhatsApp Green */
+            color: white;
+            border: none;
+            height: 48px;
+            width: 100%;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+            margin-top: 15px;
+        }
+        .btn-action:hover {
+            background-color: #1ebe5d;
+        }
+        .btn-action svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Live Booking Notifications Ticker -->
+    <div class="live-ticker" id="liveTicker">
+        🔔 Loading live bookings...
+    </div>
+
+    <form id="lotteryForm">
+        <!-- Select Language -->
+        <div class="form-group">
+            <label for="languageSelect" id="txt-lang-label">🌐 Select Language</label>
+            <div class="select-wrapper">
+                <select id="languageSelect" onchange="changeLanguage()">
+                    <option value="English">English</option>
+                    <option value="Hindi">हिन्दी (Hindi)</option>
+                    <option value="Malayalam">മലയാളം (Malayalam)</option>
+                    <option value="Tamil">தமிழ் (Tamil)</option>
+                    <option value="Telugu">తెలుగు (Telugu)</option>
+                    <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                    <option value="Bengali">বাংলা (Bengali)</option>
+                    <option value="Marathi">मराठी (Marathi)</option>
+                    <option value="Gujarati">ગુજરાતી (Gujarati)</option>
+                    <option value="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+                    <option value="Odia">ଓଡ଼ିଆ (Odia)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group">
+            <label for="fullName" id="txt-name-label">👤 Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter Name" required>
+        </div>
+
+        <!-- Mobile Number -->
+        <div class="form-group">
+            <label for="whatsappNo" id="txt-mobile-label">📱 Mobile Number</label>
+            <input type="tel" id="whatsappNo" placeholder="Enter Number" pattern="[0-9]{10}" required>
+        </div>
+
+        <!-- Select State -->
+        <div class="form-group">
+            <label for="stateSelect" id="txt-state-label">📍 Select State</label>
+            <div class="select-wrapper">
+                <select id="stateSelect">
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Chhattisgarh">Chhattisgarh</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Jharkhand">Jharkhand</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Manipur">Manipur</option>
+                    <option value="Meghalaya">Meghalaya</option>
+                    <option value="Mizoram">Mizoram</option>
+                    <option value="Nagaland">Nagaland</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Sikkim">Sikkim</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Tripura">Tripura</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Uttarakhand">Uttarakhand</option>
+                    <option value="West Bengal">West Bengal</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Ticket Selection Section with Live Logo on Right -->
+        <div class="form-group">
+            <div class="ticket-header">
+                <div class="ticket-selection-info" id="txt-ticket-info">
+                    <span>Select Your Lucky Ticket Number</span>
+                </div>
+                <div class="live-badge">
+                    <div class="live-dot"></div>LIVE
+                </div>
+            </div>
+            <div class="ticket-grid" id="ticketGrid">
+                <!-- Generated by JS -->
+            </div>
+            
+            <div class="summary-row">
+                <div class="summary-box">
+                    <label id="txt-total-amt">Total Amount:</label>
+                    <input type="text" id="totalAmount" value="₹0" readonly style="font-weight: bold; color: #0369a1; background: #fdfbf7; text-align: center;">
+                </div>
+                <div class="summary-box">
+                    <label id="txt-ticket-count">Tickets Count:</label>
+                    <input type="text" id="ticketCountInput" value="0 Selected" readonly style="font-weight: bold; color: #0369a1; background: #fdfbf7; text-align: center;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button with WhatsApp Icon -->
+        <button type="button" class="btn-action" id="txt-btn-next" onclick="sendToWhatsApp()">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.18 3.03 14.69 2 12.04 2zM12.04 20.15c-1.47 0-2.91-.4-4.17-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.25-2.83-1.25-4.38 0-4.57 3.72-8.29 8.29-8.29 2.22 0 4.31.86 5.88 2.43 1.57 1.57 2.43 3.66 2.43 5.88 0 4.57-3.72 8.29-8.29 8.29zm4.55-6.28c-.25-.13-1.48-.73-1.71-.82-.23-.09-.39-.13-.56.13-.17.25-.64.82-.79.99-.15.17-.31.19-.56.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.39.11-.52.11-.11.25-.28.38-.42.13-.14.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.45.06-.69.32-.24.25-.91.89-.91 2.17 0 1.28.93 2.52 1.06 2.7.13.17 1.83 2.79 4.43 3.91.62.27 1.1.43 1.48.55.62.2 1.18.17 1.62.1.49-.07 1.48-.6 1.69-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+            <span id="btnTextSpan">Ticket Confirmation on WhatsApp</span>
+        </button>
+    </form>
+</div>
+
+<script>
+    const translations = {
+        "English": {
+            langLabel: "🌐 Select Language",
+            nameLabel: "👤 Full Name",
+            namePlaceholder: "Enter Name",
+            mobileLabel: "📱 Mobile Number",
+            mobilePlaceholder: "Enter Number",
+            stateLabel: "📍 Select State",
+            ticketInfo: "Select Your Lucky Ticket Number",
+            totalAmt: "Total Amount:",
+            ticketCount: "Tickets Count:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 Live Booking: ",
+            bookedText: " booked ",
+            ticketsText: " Tickets | Total: ",
+            ticketSingular: " Ticket | Total: "
+        },
+        "Hindi": {
+            langLabel: "🌐 भाषा चुनें",
+            nameLabel: "👤 पूरा नाम",
+            namePlaceholder: "नाम दर्ज करें",
+            mobileLabel: "📱 मोबाइल नंबर",
+            mobilePlaceholder: "नंबर दर्ज करें",
+            stateLabel: "📍 राज्य चुनें",
+            ticketInfo: "अपना लकी टिकट नंबर चुनें",
+            totalAmt: "कुल राशि:",
+            ticketCount: "टिकटों की संख्या:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 लाइव बुकिंग: ",
+            bookedText: " ने ",
+            ticketsText: " टिकट बुक किए | कुल: ",
+            ticketSingular: " टिकट बुक किया | कुल: "
+        },
+        "Malayalam": {
+            langLabel: "🌐 ഭാഷ തിരഞ്ഞെടുക്കുക",
+            nameLabel: "👤 പൂർണ്ണ നാമം",
+            namePlaceholder: "പേര് നൽകുക",
+            mobileLabel: "📱 മൊബൈൽ നമ്പർ",
+            mobilePlaceholder: "നമ്പർ നൽകുക",
+            stateLabel: "📍 സംസ്ഥാനം തിരഞ്ഞെടുക്കുക",
+            ticketInfo: "നിങ്ങളുടെ ലക്കി ടിക്കറ്റ് നമ്പർ തിരഞ്ഞെടുക്കുക",
+            totalAmt: "ആകെ തുക:",
+            ticketCount: "ടിക്കറ്റുകളുടെ എണ്ണം:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 തത്സമയ ബുക്കിംഗ്: ",
+            bookedText: " ബുക്ക് ചെയ്തു ",
+            ticketsText: " ടിക്കറ്റുകൾ | ആകെ: ",
+            ticketSingular: " ടിക്കറ്റ് | ആകെ: "
+        },
+        "Tamil": {
+            langLabel: "🌐 மொழியைத் தேர்ந்தெடுக்கவும்",
+            nameLabel: "👤 முழு பெயர்",
+            namePlaceholder: "பெயரை உள்ளிடவும்",
+            mobileLabel: "📱 மொபைல் எண்",
+            mobilePlaceholder: "எண்ணை உள்ளிடவும்",
+            stateLabel: "📍 மாநிலத்தைத் தேர்ந்தெடுக்கவும்",
+            ticketInfo: "உங்கள் லக்கி டிக்கெட் எண்ணைத் தேர்ந்தெடுக்கவும்",
+            totalAmt: "மொத்த தொகை:",
+            ticketCount: "டிக்கெட் எண்ணிக்கை:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 நேரலை முன்பதிவு: ",
+            bookedText: " முன்பதிவு செய்தார் ",
+            ticketsText: " டிக்கெட்டுகள் | மொத்தம்: ",
+            ticketSingular: " டிக்கெட் | மொத்தம்: "
+        },
+        "Telugu": {
+            langLabel: "🌐 భాషను ఎంచుకోండి",
+            nameLabel: "👤 పూర్తి పేరు",
+            namePlaceholder: "పేరును నమోదు చేయండి",
+            mobileLabel: "📱 మొబైల్ నంబర్",
+            mobilePlaceholder: "నంబర్‌ను నమోదు చేయండి",
+            stateLabel: "📍 రాష్ట్రాన్ని ఎంచుకోండి",
+            ticketInfo: "మీ లక్కీ టిక్కెట్ నంబర్‌ను ఎంచుకోండి",
+            totalAmt: "మొత్తం మొత్తం:",
+            ticketCount: "టిక్కెట్ల గణన:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 లైవ్ బుకింగ్: ",
+            bookedText: " బుక్ చేసారు ",
+            ticketsText: " టిక్కెట్లు | మొత్తం: ",
+            ticketSingular: " టిక్కెట్ | మొత్తం: "
+        },
+        "Kannada": {
+            langLabel: "🌐 ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            nameLabel: "👤 ಪೂರ್ಣ ಹೆಸರು",
+            namePlaceholder: "ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+            mobileLabel: "📱 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+            mobilePlaceholder: "ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ",
+            stateLabel: "📍 ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            ticketInfo: "ನಿಮ್ಮ ಲಕ್ಕಿ ಟಿಕೆಟ್ ಸಂಖ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            totalAmt: "ಒಟ್ಟು ಮೊತ್ತ:",
+            ticketCount: "ಟಿಕೆಟ್‌ಗಳ ಎಣಿಕೆ:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 ಲೈವ್ ಬುಕಿಂಗ್: ",
+            bookedText: " ಬುಕ್ ಮಾಡಿದ್ದಾರೆ ",
+            ticketsText: " ಟಿಕೆಟ್‌ಗಳು | ಒಟ್ಟು: ",
+            ticketSingular: " ಟಿಕೆಟ್ | ಒಟ್ಟು: "
+        },
+        "Bengali": {
+            langLabel: "🌐 ভাষা নির্বাচন করুন",
+            nameLabel: "👤 পুরো নাম",
+            namePlaceholder: "নাম লিখুন",
+            mobileLabel: "📱 মোবাইল নম্বর",
+            mobilePlaceholder: "নম্বর লিখুন",
+            stateLabel: "📍 রাজ্য নির্বাচন করুন",
+            ticketInfo: "আপনার লাকি টিকিট নম্বর নির্বাচন করুন",
+            totalAmt: "মোট পরিমাণ:",
+            ticketCount: "টিকিট সংখ্যা:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 লাইভ বুকিং: ",
+            bookedText: " বুক করেছেন ",
+            ticketsText: " টিকিট | মোট: ",
+            ticketSingular: " টিকিট | মোট: "
+        },
+        "Marathi": {
+            langLabel: "🌐 भाषा निवडा",
+            nameLabel: "👤 पूर्ण नाव",
+            namePlaceholder: "नाव प्रविष्ट करा",
+            mobileLabel: "📱 मोबाईल नंबर",
+            mobilePlaceholder: "नंबर प्रविष्ट करा",
+            stateLabel: "📍 राज्य निवडा",
+            ticketInfo: "तुमचा लकी तिकीट क्रमांक निवडा",
+            totalAmt: "एकूण रक्कम:",
+            ticketCount: "तिकीट संख्या:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 लाईव्ह बुकिंग: ",
+            bookedText: " ने बुक केले ",
+            ticketsText: " तिकीटे | एकूण: ",
+            ticketSingular: " तिकीट | एकूण: "
+        },
+        "Gujarati": {
+            langLabel: "🌐 ભાષા પસંદ કરો",
+            nameLabel: "👤 પૂરું નામ",
+            namePlaceholder: "નામ દાખલ કરો",
+            mobileLabel: "📱 મોબાઇલ નંબર",
+            mobilePlaceholder: "નંબર દાખલ કરો",
+            stateLabel: "📍 રાજ્ય પસંદ કરો",
+            ticketInfo: "તમારો લકી ટિકિટ નંબર પસંદ કરો",
+            totalAmt: "કુલ રકમ:",
+            ticketCount: "ટિકિટની સંખ્યા:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 લાઈવ બુકિંગ: ",
+            bookedText: " બુક કરી ",
+            ticketsText: " ટિકિટ | કુલ: ",
+            ticketSingular: " ટિકિટ | કુલ: "
+        },
+        "Punjabi": {
+            langLabel: "🌐 ਭਾਸ਼ਾ ਚੁਣੋ",
+            nameLabel: "👤 ਪੂਰਾ ਨਾਮ",
+            namePlaceholder: "ਨਾਮ ਦਰਜ ਕਰੋ",
+            mobileLabel: "📱 ਮੋਬਾਈਲ ਨੰਬਰ",
+            mobilePlaceholder: "ਨੰਬਰ ਦਰਜ ਕਰੋ",
+            stateLabel: "📍 ਰਾਜ ਚੁਣੋ",
+            ticketInfo: "ਆਪਣਾ ਲੱਕੀ ਟਿਕਟ ਨੰਬਰ ਚੁਣੋ",
+            totalAmt: "ਕੁੱਲ ਰਕਮ:",
+            ticketCount: "ਟਿਕਟਾਂ ਦੀ ਗਿਣਤੀ:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 ਲਾਈਵ ਬੁਕਿੰਗ: ",
+            bookedText: " ਨੇ ਬુક ਕੀਤੀਆਂ ",
+            ticketsText: " ਟਿਕਟਾਂ | ਕੁੱਲ: ",
+            ticketSingular: " ਟਿਕਟ | ਕੁੱਲ: "
+        },
+        "Odia": {
+            langLabel: "🌐 ଭାଷା ଚୟନ କରନ୍ତୁ",
+            nameLabel: "👤 ସମ୍ପୂର୍ଣ୍ଣ ନାମ",
+            namePlaceholder: "ନାମ ଲେଖନ୍ତୁ",
+            mobileLabel: "📱 ମୋବାଇଲ୍ ନମ୍ବର",
+            mobilePlaceholder: "ନମ୍ବର ଲେଖନ୍ତୁ",
+            stateLabel: "📍 ରାଜ୍ୟ ଚୟନ କରନ୍ତୁ",
+            ticketInfo: "ଆପଣଙ୍କର ଭାଗ୍ୟଶାଳୀ ଟିକେଟ୍ ନମ୍ବର ଚୟନ କରନ୍ତୁ",
+            totalAmt: "ମୋଟ ରାଶି:",
+            ticketCount: "ଟିକେଟ୍ ସଂଖ୍ୟା:",
+            btnNext: "Ticket Confirmation on WhatsApp",
+            tickerPrefix: "🔴 ଲାଇଭ୍ ବୁକିଂ: ",
+            bookedText: " ବୁକ୍ କଲେ ",
+            ticketsText: " ଟିକେଟ୍ | ମୋଟ: ",
+            ticketSingular: " ଟିକେଟ୍ | ମୋଟ: "
+        }
+    };
+
+    function changeLanguage() {
+        const lang = document.getElementById('languageSelect').value;
+        const t = translations[lang] || translations["English"];
+
+        document.getElementById('txt-lang-label').innerText = t.langLabel;
+        document.getElementById('txt-name-label').innerText = t.nameLabel;
+        document.getElementById('fullName').placeholder = t.namePlaceholder;
+        document.getElementById('txt-mobile-label').innerText = t.mobileLabel;
+        document.getElementById('whatsappNo').placeholder = t.mobilePlaceholder;
+        document.getElementById('txt-state-label').innerText = t.stateLabel;
+        document.getElementById('txt-ticket-info').querySelector('span').innerText = t.ticketInfo;
+        document.getElementById('txt-total-amt').innerText = t.totalAmt;
+        document.getElementById('txt-ticket-count').innerText = t.ticketCount;
+        document.getElementById('btnTextSpan').innerText = t.btnNext;
+        
+        updateLiveTicker();
+    }
+
+    const liveBookingsData = [
+        { name: "Aarav Sharma", state: "Delhi", count: 2, total: 298 },
+        { name: "Vivaan Verma", state: "Haryana", count: 1, total: 149 },
+        { name: "Aditya Singh", state: "Uttar Pradesh", count: 3, total: 447 },
+        { name: "Arjun Kumar", state: "Bihar", count: 4, total: 596 },
+        { name: "Rohan Gupta", state: "Madhya Pradesh", count: 2, total: 298 },
+        { name: "Rahul Yadav", state: "Rajasthan", count: 5, total: 745 },
+        { name: "Aman Mishra", state: "Jharkhand", count: 1, total: 149 },
+        { name: "Karan Tiwari", state: "Chhattisgarh", count: 3, total: 447 },
+        { name: "Mohit Pandey", state: "Uttarakhand", count: 2, total: 298 },
+        { name: "Nikhil Srivastava", state: "Uttar Pradesh", count: 4, total: 596 },
+        { name: "Abhishek Chauhan", state: "Himachal Pradesh", count: 1, total: 149 },
+        { name: "Saurabh Thakur", state: "Punjab", count: 3, total: 447 },
+        { name: "Deepak Rajput", state: "Haryana", count: 2, total: 298 },
+        { name: "Sumit Sinha", state: "Bihar", count: 5, total: 745 },
+        { name: "Akash Dubey", state: "Madhya Pradesh", count: 1, total: 149 },
+        { name: "Ankit Joshi", state: "Uttarakhand", count: 3, total: 447 },
+        { name: "Harsh Mehta", state: "Gujarat", count: 2, total: 298 },
+        { name: "Manish Saxena", state: "Rajasthan", count: 4, total: 596 },
+        { name: "Rohit Agarwal", state: "West Bengal", count: 1, total: 149 },
+        { name: "Prashant Jain", state: "Delhi", count: 3, total: 447 },
+        { name: "Siddharth Kapoor", state: "Maharashtra", count: 2, total: 298 },
+        { name: "Yash Malhotra", state: "Punjab", count: 5, total: 745 },
+        { name: "Ayush Arora", state: "Haryana", count: 1, total: 149 },
+        { name: "Varun Bansal", state: "Delhi", count: 3, total: 447 },
+        { name: "Gaurav Khanna", state: "Punjab", count: 2, total: 298 },
+        { name: "Rajesh Reddy", state: "Andhra Pradesh", count: 4, total: 596 },
+        { name: "Kiran Naidu", state: "Telangana", count: 1, total: 149 },
+        { name: "Venkatesh Rao", state: "Karnataka", count: 3, total: 447 },
+        { name: "Sai Krishna", state: "Tamil Nadu", count: 2, total: 298 },
+        { name: "Praveen Goud", state: "Telangana", count: 5, total: 745 },
+        { name: "Naveen Reddy", state: "Andhra Pradesh", count: 1, total: 149 },
+        { name: "Santosh Shetty", state: "Karnataka", count: 3, total: 447 },
+        { name: "Ajith Nair", state: "Kerala", count: 2, total: 298 },
+        { name: "Vishnu Menon", state: "Kerala", count: 4, total: 596 },
+        { name: "Arun Pillai", state: "Kerala", count: 1, total: 149 },
+        { name: "Dinesh Iyer", state: "Tamil Nadu", count: 3, total: 447 },
+        { name: "Karthik Subramanian", state: "Tamil Nadu", count: 2, total: 298 },
+        { name: "Surya Krishnan", state: "Kerala", count: 5, total: 745 },
+        { name: "Bharath Ramanujam", state: "Karnataka", count: 1, total: 149 },
+        { name: "Pranav Narayanan", state: "Kerala", count: 3, total: 447 },
+        { name: "Rakesh Patel", state: "Gujarat", count: 2, total: 298 },
+        { name: "Jignesh Shah", state: "Gujarat", count: 4, total: 596 },
+        { name: "Dhruv Desai", state: "Gujarat", count: 1, total: 149 },
+        { name: "Meet Trivedi", state: "Gujarat", count: 3, total: 447 },
+        { name: "Parth Bhatt", state: "Gujarat", count: 2, total: 298 },
+        { name: "Hitesh Solanki", state: "Gujarat", count: 5, total: 745 },
+        { name: "Chirag Modi", state: "Gujarat", count: 1, total: 149 },
+        { name: "Tushar Parmar", state: "Gujarat", count: 3, total: 447 },
+        { name: "Yuvraj Chauhan", state: "Gujarat", count: 2, total: 298 },
+        { name: "Hardik Vyas", state: "Gujarat", count: 4, total: 596 },
+        { name: "Gurpreet Singh", state: "Punjab", count: 1, total: 149 },
+        { name: "Harpreet Gill", state: "Punjab", count: 3, total: 447 },
+        { name: "Manpreet Sandhu", state: "Punjab", count: 2, total: 298 },
+        { name: "Jaspreet Brar", state: "Punjab", count: 5, total: 745 },
+        { name: "Amritpal Sidhu", state: "Punjab", count: 1, total: 149 },
+        { name: "Navdeep Dhillon", state: "Punjab", count: 3, total: 447 },
+        { name: "Sukhdeep Grewal", state: "Punjab", count: 2, total: 298 },
+        { name: "Balraj Chahal", state: "Punjab", count: 4, total: 596 },
+        { name: "Hardeep Mann", state: "Punjab", count: 1, total: 149 },
+        { name: "Gagandeep Sekhon", state: "Punjab", count: 3, total: 447 },
+        { name: "Imran Khan", state: "Jammu and Kashmir", count: 2, total: 298 },
+        { name: "Aamir Sheikh", state: "Maharashtra", count: 4, total: 596 },
+        { name: "Faizan Ansari", state: "Uttar Pradesh", count: 1, total: 149 },
+        { name: "Armaan Qureshi", state: "Delhi", count: 3, total: 447 },
+        { name: "Sameer Pathan", state: "Gujarat", count: 2, total: 298 },
+        { name: "Sohail Shaikh", state: "Maharashtra", count: 5, total: 745 },
+        { name: "Danish Mirza", state: "Uttar Pradesh", count: 1, total: 149 },
+        { name: "Irfan Malik", state: "Jammu and Kashmir", count: 3, total: 447 },
+        { name: "Zaid Hussain", state: "Assam", count: 2, total: 298 },
+        { name: "Rehan Siddiqui", state: "Bihar", count: 4, total: 596 },
+        { name: "Bikash Das", state: "West Bengal", count: 1, total: 149 },
+        { name: "Anupam Deka", state: "Assam", count: 3, total: 447 },
+        { name: "Rituraj Gogoi", state: "Assam", count: 2, total: 298 },
+        { name: "Dipankar Bora", state: "Assam", count: 5, total: 745 },
+        { name: "Himanshu Kalita", state: "Assam", count: 1, total: 149 },
+        { name: "Naba Saikia", state: "Assam", count: 3, total: 447 },
+        { name: "Rupam Hazarika", state: "Assam", count: 2, total: 298 },
+        { name: "Bhaben Mahanta", state: "Assam", count: 4, total: 596 },
+        { name: "Joydeep Nath", state: "Assam", count: 1, total: 149 },
+        { name: "Rajib Baruah", state: "Assam", count: 3, total: 447 },
+        { name: "Lalthanga Pachuau", state: "Mizoram", count: 2, total: 298 },
+        { name: "Lalrinzuala Chhangte", state: "Mizoram", count: 5, total: 745 },
+        { name: "Vanlalruata Sailo", state: "Mizoram", count: 1, total: 149 },
+        { name: "Tashi Bhutia", state: "Sikkim", count: 3, total: 447 },
+        { name: "Sonam Lepcha", state: "Sikkim", count: 2, total: 298 },
+        { name: "Karma Sherpa", state: "Sikkim", count: 4, total: 596 },
+        { name: "Rinchen Tamang", state: "Sikkim", count: 1, total: 149 },
+        { name: "Pema Wangchuk", state: "Sikkim", count: 3, total: 447 },
+        { name: "Tenzing Bhutia", state: "Sikkim", count: 2, total: 298 },
+        { name: "Dorjee Lepcha", state: "Sikkim", count: 5, total: 745 },
+        { name: "Biju Patnaik", state: "Odisha", count: 1, total: 149 },
+        { name: "Debashish Mohanty", state: "Odisha", count: 3, total: 447 },
+        { name: "Satyajit Behera", state: "Odisha", count: 2, total: 298 },
+        { name: "Pratap Nayak", state: "Odisha", count: 4, total: 596 },
+        { name: "Ashutosh Sahoo", state: "Odisha", count: 1, total: 149 },
+        { name: "Manoj Swain", state: "Odisha", count: 3, total: 447 },
+        { name: "Chandan Das", state: "Odisha", count: 2, total: 298 },
+        { name: "Hemant Pradhan", state: "Odisha", count: 5, total: 745 },
+        { name: "Rakesh Biswal", state: "Odisha", count: 1, total: 149 },
+        { name: "Subrat Mishra", state: "Odisha", count: 3, total: 447 },
+        
+        // Girl Names
+        { name: "Priya Sharma", state: "Delhi", count: 2, total: 298 },
+        { name: "Sneha Verma", state: "Maharashtra", count: 1, total: 149 },
+        { name: "Neha Singh", state: "Uttar Pradesh", count: 3, total: 447 },
+        { name: "Pooja Kumari", state: "Bihar", count: 4, total: 596 },
+        { name: "Anjali Gupta", state: "Madhya Pradesh", count: 2, total: 298 },
+        { name: "Ritu Yadav", state: "Rajasthan", count: 5, total: 745 },
+        { name: "Priyanka Mishra", state: "Jharkhand", count: 1, total: 149 },
+        { name: "Swati Tiwari", state: "Chhattisgarh", count: 3, total: 447 },
+        { name: "Divya Pandey", state: "Uttarakhand", count: 2, total: 298 },
+        { name: "Pooja Srivastava", state: "Uttar Pradesh", count: 4, total: 596 },
+        { name: "Shreya Chauhan", state: "Himachal Pradesh", count: 1, total: 149 },
+        { name: "Komal Thakur", state: "Punjab", count: 3, total: 447 },
+        { name: "Deepika Rajput", state: "Haryana", count: 2, total: 298 },
+        { name: "Pooja Sinha", state: "Bihar", count: 5, total: 745 },
+        { name: "Akansha Dubey", state: "Madhya Pradesh", count: 1, total: 149 },
+        { name: "Ankita Joshi", state: "Uttarakhand", count: 3, total: 447 },
+        { name: "Harshita Mehta", state: "Gujarat", count: 2, total: 298 },
+        { name: "Manisha Saxena", state: "Rajasthan", count: 4, total: 596 },
+        { name: "Ruchi Agarwal", state: "West Bengal", count: 1, total: 149 },
+        { name: "Prachi Jain", state: "Delhi", count: 3, total: 447 },
+        { name: "Simran Kapoor", state: "Maharashtra", count: 2, total: 298 },
+        { name: "Yashasvi Malhotra", state: "Punjab", count: 5, total: 745 },
+        { name: "Aayushi Arora", state: "Haryana", count: 1, total: 149 },
+        { name: "Varsha Bansal", state: "Delhi", count: 3, total: 447 },
+        { name: "Gayatri Khanna", state: "Punjab", count: 2, total: 298 },
+        { name: "Revathi Reddy", state: "Andhra Pradesh", count: 4, total: 596 },
+        { name: "Keerthana Naidu", state: "Telangana", count: 1, total: 149 },
+        { name: "Vaishnavi Rao", state: "Karnataka", count: 3, total: 447 },
+        { name: "Sai Priya", state: "Tamil Nadu", count: 2, total: 298 },
+        { name: "Pavani Goud", state: "Telangana", count: 5, total: 745 },
+        { name: "Nandini Reddy", state: "Andhra Pradesh", count: 1, total: 149 },
+        { name: "Sandhya Shetty", state: "Karnataka", count: 3, total: 447 },
+        { name: "Anju Nair", state: "Kerala", count: 2, total: 298 },
+        { name: "Remya Menon", state: "Kerala", count: 4, total: 596 },
+        { name: "Arya Pillai", state: "Kerala", count: 1, total: 149 },
+        { name: "Divya Iyer", state: "Tamil Nadu", count: 3, total: 447 },
+        { name: "Krithika Subramanian", state: "Tamil Nadu", count: 2, total: 298 },
+        { name: "Sangeetha Krishnan", state: "Kerala", count: 5, total: 745 },
+        { name: "Bhavana Ramanujam", state: "Karnataka", count: 1, total: 149 },
+        { name: "Parvathy Narayanan", state: "Kerala", count: 3, total: 447 },
+        { name: "Rekha Patel", state: "Gujarat", count: 2, total: 298 },
+        { name: "Jigna Shah", state: "Gujarat", count: 4, total: 596 },
+        { name: "Dimple Desai", state: "Gujarat", count: 1, total: 149 },
+        { name: "Meera Trivedi", state: "Gujarat", count: 3, total: 447 },
+        { name: "Payal Bhatt", state: "Gujarat", count: 2, total: 298 },
+        { name: "Hiral Solanki", state: "Gujarat", count: 5, total: 745 },
+        { name: "Charmi Modi", state: "Gujarat", count: 1, total: 149 },
+        { name: "Tanvi Parmar", state: "Gujarat", count: 3, total: 447 },
+        { name: "Yuvika Chauhan", state: "Gujarat", count: 2, total: 298 },
+        { name: "Harsha Vyas", state: "Gujarat", count: 4, total: 596 }
+    ];
+
+    let tickerIndex = 0;
+    function updateLiveTicker() {
+        const lang = document.getElementById('languageSelect').value;
+        const t = translations[lang] || translations["English"];
+        const item = liveBookingsData[tickerIndex];
+
+        const tickerElement = document.getElementById('liveTicker');
+        tickerElement.style.opacity = 0;
+        
+        setTimeout(() => {
+            let ticketTextStr = (item.count > 1) ? t.ticketsText : t.ticketSingular;
+            let msg = `${t.tickerPrefix}${item.name} from ${item.state}${t.bookedText}${item.count}${ticketTextStr}₹${item.total}`;
+            tickerElement.innerText = msg;
+            tickerElement.style.opacity = 1;
+            tickerIndex = (tickerIndex + 1) % liveBookingsData.length;
+        }, 300);
+    }
+    
+    setInterval(updateLiveTicker, 3500);
+    window.onload = updateLiveTicker;
+
+    const totalTickets = 1200; 
+    const ticketGrid = document.getElementById('ticketGrid');
+    const selectedTickets = new Set();
+    const ticketData = [];
+
+    function generateUniqueTickets() {
+        const tickets = new Set();
+        let seed = 482910; 
+        while (tickets.size < totalTickets) {
+            seed = (seed * 9301 + 49297) % 233280;
+            let randomNum = Math.floor((seed / 233280) * 900000) + 100000;
+            tickets.add(`KL-${randomNum}`);
+        }
+        return Array.from(tickets);
+    }
+
+    const uniqueTicketList = generateUniqueTickets();
+
+    function renderTickets() {
+        ticketGrid.innerHTML = '';
+        for (let i = 0; i < totalTickets; i++) {
+            const ticketName = uniqueTicketList[i];
+            const isSold = Math.random() < 0.35; 
+
+            ticketData.push({ id: ticketName, sold: isSold });
+
+            const div = document.createElement('div');
+            div.dataset.index = i;
+
+            if (isSold) {
+                div.className = 'ticket-item sold';
+                div.innerHTML = `<span class="ticket-num">${ticketName}</span><span class="sold-stamp">SOLD</span>`;
+            } else {
+                div.className = 'ticket-item available';
+                div.innerText = ticketName;
+                div.onclick = function() {
+                    toggleTicketSelection(i, div, ticketName);
+                };
+            }
+            ticketGrid.appendChild(div);
+        }
+    }
+
+    function toggleTicketSelection(index, element, name) {
+        if (selectedTickets.has(name)) {
+            selectedTickets.delete(name);
+            element.classList.remove('selected');
+            element.classList.add('available');
+        } else {
+            selectedTickets.add(name);
+            element.classList.remove('available');
+            element.classList.add('selected');
+        }
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const count = selectedTickets.size;
+        const price = count * 149;
+        document.getElementById('ticketCountInput').value = `${count} Tickets`;
+        document.getElementById('totalAmount').value = `₹${price}`;
+    }
+
+    function sendToWhatsApp() {
+        const name = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('whatsappNo').value.trim();
+        const language = document.getElementById('languageSelect').value;
+        const state = document.getElementById('stateSelect').value;
+
+        if (!name || !phone) {
+            alert('Please enter your Full Name and Mobile Number first!');
+            return;
+        }
+
+        if (selectedTickets.size === 0) {
+            alert('Please select at least one ticket from the list!');
+            return;
+        }
+
+        const ticketsArray = Array.from(selectedTickets).join(', ');
+        const totalPrice = selectedTickets.size * 149;
+        const adminWhatsAppNumber = "9572949785"; 
+
+        const whatsappMessage = `*New Kerala Lottery Booking*%0A%0A*Language:* ${language}%0A*Name:* ${name}%0A*Mobile:* ${phone}%0A*State:* ${state}%0A*Selected Tickets (${selectedTickets.size}):* ${ticketsArray}%0A*Total Price:* ₹${totalPrice}%0A%0APlease confirm my tickets!`;
+
+        const whatsappURL = `https://api.whatsapp.com/send?phone=${adminWhatsAppNumber}&text=${whatsappMessage}`;
+        window.open(whatsappURL, '_blank');
+    }
+
+    renderTickets();
+</script>
+
+</body>
+</html>
